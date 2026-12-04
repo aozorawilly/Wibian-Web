@@ -1,16 +1,20 @@
 <!doctype html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0a0d13" />
+    <meta name="theme-color" content="#07060c" />
     <meta name="description" content="Konstelasi: peta kecil minat dan proyek Wibian J. (Aozora Willy)." />
     <title>Konstelasi — Wibian J. (Aozora Willy)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 </head>
+
 <body class="constellation-page">
     <a class="skip-link" href="#main">Lewati ke konten</a>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -18,9 +22,8 @@
         <nav class="nav container" aria-label="Navigasi utama">
             <a href="index.html#home" class="logo" aria-label="Aozora Willy, beranda">AW<span>/</span>青</a>
             <div class="nav-links">
-                <a href="index.html#about">Tentang</a>
+                <a href="index.html#home">Beranda</a>
                 <a href="karya.html">Karya</a>
-                <a href="index.html#contact">Kontak</a>
                 <a href="konstelasi.html" class="is-active" aria-current="page">Konstelasi</a>
             </div>
             <a class="nav-cta" href="index.html#contact">Hubungi saya <span aria-hidden="true">↗</span></a>
@@ -35,18 +38,27 @@
                 <p>Tiap titik adalah satu bidang, proyek, atau minat. Pilih sebuah bintang untuk melihat ceritanya.</p>
             </div>
 
-            <div class="map" id="map" aria-label="Peta konstelasi minat dan proyek">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="lines"></svg>
-            </div>
-            <div class="c-info" id="info" aria-live="polite">
-                <p class="label">Pilih sebuah bintang</p>
-                <h2>Cirra lus avica</h2>
-                <p>Freedom above everything.</p>
-            </div>
-            <div class="c-legend" aria-hidden="true">
-                <span><b style="background:var(--accent)"></b>Membangun</span>
-                <span><b style="background:var(--text)"></b>Mendesain &amp; menjelajah</span>
-                <span><b style="background:var(--purple)"></b>Kreatif</span>
+            <div class="const-stage">
+                <div class="map" id="map" aria-label="Peta konstelasi minat dan proyek">
+                    <span class="map-tag" aria-hidden="true">OBSERVATORY // 12 NODES</span>
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="lines"></svg>
+                </div>
+
+                <aside class="c-side">
+                    <div class="c-info" id="info" aria-live="polite">
+                        <p class="label">Motto</p>
+                        <h2>Cirra lus avica</h2>
+                        <p>Freedom above everything. Kebebasan untuk menentukan arah, bereksperimen, dan mencoba hal baru.</p>
+                        <div class="c-related" id="cRelated" aria-label="Bintang terhubung"></div>
+                    </div>
+
+                    <div class="c-legend" id="legend" role="group" aria-label="Filter kategori bintang">
+                        <button type="button" class="is-active" data-filter="all">Semua</button>
+                        <button type="button" data-filter="build"><b style="background:var(--accent)"></b>Membangun</button>
+                        <button type="button" data-filter="design"><b style="background:var(--text)"></b>Mendesain</button>
+                        <button type="button" data-filter="art"><b style="background:var(--indigo)"></b>Kreatif</button>
+                    </div>
+                </aside>
             </div>
             <div class="c-list" id="list"></div>
             <a class="const-link" href="index.html">← Kembali ke beranda</a>
@@ -60,13 +72,6 @@
                 <path d="M9 21V12h6v9" />
             </svg>
             <span>Home</span>
-        </a>
-        <a href="index.html#about" class="dock-item" aria-label="Tentang">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-            </svg>
-            <span>Tentang</span>
         </a>
         <a href="karya.html" class="dock-item" aria-label="Karya">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -92,6 +97,7 @@
         </a>
     </nav>
 
+    <script src="js/ui.js" defer></script>
     <script>
         // Semua isi diambil dari ringkasan yang kamu berikan. Edit/hapus node di sini bila ada yang tidak ingin ditampilkan.
         const nodes = [
@@ -108,7 +114,7 @@
             { id: 'kosmos', t: 'Kosmos', g: 'art', x: 70, y: 14, k: 'Minat', d: 'Astronomi, skala alam semesta, dan sedikit cosmic horror sebagai konsep kreatif.' },
             { id: 'art', t: 'Seni digital', g: 'art', x: 76, y: 66, k: 'Minat', d: 'Menggambar dengan IbisPaint, serta tertarik pada fotografi dan editing video.' }
         ];
-        const links = [['motto','fe'],['motto','uiux'],['motto','game'],['motto','fiksi'],['motto','kosmos'],['motto','art'],['fe','data'],['fe','simmas'],['data','simmas'],['fe','modesy'],['uiux','modesy'],['uiux','wibie'],['fe','pkl'],['data','pkl'],['fiksi','kosmos'],['fiksi','game'],['art','wibie']];
+        const links = [['motto', 'fe'], ['motto', 'uiux'], ['motto', 'game'], ['motto', 'fiksi'], ['motto', 'kosmos'], ['motto', 'art'], ['fe', 'data'], ['fe', 'simmas'], ['data', 'simmas'], ['fe', 'modesy'], ['uiux', 'modesy'], ['uiux', 'wibie'], ['fe', 'pkl'], ['data', 'pkl'], ['fiksi', 'kosmos'], ['fiksi', 'game'], ['art', 'wibie']];
         const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
         const map = document.getElementById('map'), svg = document.getElementById('lines'), info = document.getElementById('info');
         const NS = 'http://www.w3.org/2000/svg';
@@ -125,14 +131,73 @@
             b.addEventListener('click', () => select(n.id));
             map.appendChild(b); return { b, id: n.id };
         });
+        const relatedEl = document.getElementById('cRelated');
+        const legendBtns = [...document.querySelectorAll('#legend button')];
+        let swapTimer;
+
+        function getNeighbors(id) {
+            const set = new Set();
+            links.forEach(([a, b]) => {
+                if (a === id) set.add(b);
+                else if (b === id) set.add(a);
+            });
+            return set;
+        }
+
         function select(id) {
             const n = byId[id];
-            stars.forEach(s => s.b.classList.toggle('on', s.id === id));
+            if (!n) return;
+            const neighbors = getNeighbors(id);
+
+            map.classList.add('has-selection');
+            stars.forEach(s => {
+                s.b.classList.toggle('on', s.id === id);
+                s.b.classList.toggle('is-linked', neighbors.has(s.id));
+            });
             lineEls.forEach(o => o.l.classList.toggle('on', o.a === id || o.b === id));
-            info.querySelector('.label').textContent = n.k;
-            info.querySelector('h2').textContent = n.t;
-            info.querySelector('p:last-child').textContent = n.d;
+
+            // Clear category filter when inspecting a specific star
+            map.removeAttribute('data-filter');
+            legendBtns.forEach(btn => btn.classList.toggle('is-active', btn.dataset.filter === 'all'));
+
+            info.classList.add('is-swapping');
+            clearTimeout(swapTimer);
+            swapTimer = setTimeout(() => {
+                info.querySelector('.label').textContent = n.k;
+                info.querySelector('h2').textContent = n.t;
+                info.querySelector('p:not(.label)').textContent = n.d;
+
+                relatedEl.innerHTML = '';
+                neighbors.forEach(nid => {
+                    const nb = byId[nid];
+                    if (!nb) return;
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'c-related-chip';
+                    chip.textContent = nb.t;
+                    chip.addEventListener('click', () => select(nid));
+                    relatedEl.appendChild(chip);
+                });
+
+                info.classList.remove('is-swapping');
+            }, 130);
         }
+
+        legendBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const f = btn.dataset.filter;
+                legendBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+                if (f === 'all') {
+                    map.removeAttribute('data-filter');
+                    stars.forEach(s => s.b.classList.remove('is-dimmed'));
+                } else {
+                    map.setAttribute('data-filter', f);
+                    stars.forEach(s => s.b.classList.toggle('is-dimmed', s.b.dataset.g !== f && s.b.dataset.g !== 'core'));
+                }
+            });
+        });
+
+        select('motto');
         // Mobile: daftar sederhana
         const list = document.getElementById('list');
         [['Motto', n => n.g === 'core'], ['Membangun', n => n.g === 'build'], ['Mendesain', n => n.g === 'design'], ['Minat', n => n.g === 'art']].forEach(([title, f]) => {
@@ -142,13 +207,7 @@
                 s.textContent = n.t; p.textContent = n.d; d.append(s, p); list.appendChild(d);
             });
         });
-        // Header & progress
-        const header = document.querySelector('.header'), progress = document.querySelector('.scroll-progress');
-        addEventListener('scroll', () => {
-            const max = document.documentElement.scrollHeight - innerHeight;
-            progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-            header.classList.toggle('is-scrolled', scrollY > 24);
-        }, { passive: true });
     </script>
 </body>
+
 </html>
